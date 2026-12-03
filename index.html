@@ -627,7 +627,7 @@
         if (perm === "granted") {
           state.alarmOn = true;
           saveState(state);
-          new Notification("생활관 일과표 알림 활성화", { body: "정시 업무 시간에 맞춰 알림을 보내드립니다." });
+          new Notification("요양원 일과표 알림 활성화", { body: "정시 업무 시간에 맞춰 알림을 보내드립니다." });
         } else {
           alert("브라우저 알림 권한이 차단되어 있습니다. 설정에서 허용해 주세요.");
         }
@@ -685,7 +685,7 @@
         const hit = SCHEDULE.find(t => t.time !== "이어서" && t.startMin === kst.minutes && !state.done[t.id]);
         if (hit && lastNotifiedId !== hit.id) {
           lastNotifiedId = hit.id;
-          new Notification(`[${hit.time}] ${hit.title}`, { body: "생활관 일과표 시간입니다." });
+          new Notification(`[${hit.time}] ${hit.title}`, { body: "요양원 일과표 시간입니다." });
         }
       }
     }, 30000);
