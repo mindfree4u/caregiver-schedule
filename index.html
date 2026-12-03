@@ -422,34 +422,36 @@
   </div>
 
   <script>
-    const SCHEDULE = [
-      { id: 1, time: "08:20", startMin: 500, endMin: 530, title: "휴게실, 침실, 복도, 침대 청소", sample: "예: 휴게실 바닥 물걸레 완료, 102호 침대 시트 교체 필요" },
-      { id: 2, time: "08:50", startMin: 530, endMin: 560, title: "인수인계 등", sample: "예: 야간 근무자 전달사항 확인, 금일 병원 외래 1명" },
-      { id: 3, time: "09:20", startMin: 560, endMin: 610, title: "목욕(지원), 머리 말리기, 손발톱", sample: "예: 목욕 지원 3명 완료, 발톱 정리 및 보습제 도포" },
-      { id: 4, time: "이어서", startMin: 610, endMin: 650, title: "생활관 라운딩 및 기저귀 케어", sample: "예: 전 실 순회 완료, 발적 소견 없음, 기저귀 4명 교체" },
-      { id: 5, time: "10:50", startMin: 650, endMin: 658, title: "앞치마 세척용 물 받기", sample: "예: 세척 대야 물 채움, 세제 준비 완료" },
-      { id: 6, time: "이어서", startMin: 658, endMin: 666, title: "양치용 물(치약 짜놓기), 물병, 앞치마 준비", sample: "예: 어르신별 양치컵·치약 세팅, 개인 물병 채움 완료" },
-      { id: 7, time: "이어서", startMin: 666, endMin: 673, title: "약 챙겨서 위치시키기", sample: "예: 오전 투약 확인 및 복약 위치 배치 완료" },
-      { id: 8, time: "이어서", startMin: 673, endMin: 680, title: "앞치마 정리", sample: "예: 식사용 앞치마 1차 배치 완료" },
-      { id: 9, time: "11:20", startMin: 680, endMin: 690, title: "식사 준비(침대 식탁 펴기)", sample: "예: 침상 어르신 오버베드 테이블 세팅 및 자세 조정" },
-      { id: 10, time: "11:30", startMin: 690, endMin: 720, title: "중식 (어르신 식사 지원)", sample: "예: 밥 80% 섭취, 반찬 잘 드심, 사레 증상 없음" },
-      { id: 11, time: "12:00", startMin: 720, endMin: 730, title: "물병 수거(정수기 옆), 양치도구 세척", sample: "예: 물병 12개 수거 및 세척, 양치컵 소독 완료" },
-      { id: 12, time: "이어서", startMin: 730, endMin: 740, title: "앞치마 수거 및 세탁", sample: "예: 오염 앞치마 분류 후 세탁기 가동" },
-      { id: 13, time: "12:20", startMin: 740, endMin: 780, title: "중식 (교대 식사)", sample: "예: 1조 식사 완료, 12:40 교대 인계" },
-      { id: 14, time: "13:00", startMin: 780, endMin: 930, title: "생활실 라운딩", sample: "예: 오후 낮잠 확인, 실내 온도 23℃·습도 적정" },
-      { id: 15, time: "15:30~16:00", startMin: 930, endMin: 960, title: "휴게", sample: "예: 휴게실 휴식 완료, 16:00 업무 복귀" },
-      { id: 16, time: "16:00", startMin: 960, endMin: 970, title: "박광규 어르신 소변량 체크", sample: "예: 박광규 어르신 소변량 350ml, 색·혼탁 특이사항 없음" },
-      { id: 17, time: "이어서", startMin: 970, endMin: 985, title: "생활실 라운딩 및 기저귀 케어", sample: "예: 오후 기저귀 케어 및 체위 변경 완료" },
-      { id: 18, time: "이어서", startMin: 985, endMin: 995, title: "의류 및 앞치마 정리, 각방에 정리", sample: "예: 건조 완료된 의류·앞치마 각 병실 옷장 정리" },
-      { id: 19, time: "이어서", startMin: 995, endMin: 1003, title: "양치용 물(치약 짜놓기), 물병, 앞치마 준비", sample: "예: 석식 전 양치 물·물병·앞치마 준비 완료" },
-      { id: 20, time: "이어서", startMin: 1003, endMin: 1010, title: "약 챙겨서 위치시키기", sample: "예: 오후·석식 전 투약 약봉지 확인 및 배치" },
-      { id: 21, time: "16:50", startMin: 1010, endMin: 1040, title: "석식", sample: "예: 석식 식사 지원 완료, 잔반 적음" },
-      { id: 22, time: "17:20", startMin: 1040, endMin: 1050, title: "물병 수거(정수기 옆), 양치도구 세척", sample: "예: 저녁 물병 수거 및 양치도구 세척·건조 완료" },
-      { id: 23, time: "이어서", startMin: 1050, endMin: 1060, title: "앞치마 수거 및 세탁", sample: "예: 석식 후 앞치마 수거 및 세탁 정리" },
-      { id: 24, time: "이어서", startMin: 1060, endMin: 1070, title: "청소 및 쓰레기 정리", sample: "예: 생활관 바닥 정리 및 일반·폐기물 쓰레기 배출" },
-      { id: 25, time: "17:50", startMin: 1070, endMin: 1090, title: "결산회의", sample: "예: 일일 케어 기록 공유 및 야간 근무자 인계 완료" }
-    ];
-
+const SCHEDULE = [
+  {"id": 1, "time": "08:20", "startMin": 500, "endMin": 530, "title": "휴게실, 침실, 복도, 침대 청소", "sample": "예: 휴게실 바닥 물걸레 완료, 514호 침대 시트 교체 필요"},
+  {"id": 2, "time": "08:50", "startMin": 530, "endMin": 560, "title": "인수인계, 체조, 예절교육", "sample": "예: 야간 근무자 전달사항 확인"},
+  {"id": 3, "time": "09:20", "startMin": 560, "endMin": 610, "title": "목욕(지원), 머리 말리기, 손발톱", "sample": "예: 목욕 지원 8명 완료, 발톱 정리 및 보습제 도포"},
+  {"id": 4, "time": "이어서", "startMin": 610, "endMin": 650, "title": "생활관 라운딩 및 기저귀 케어", "sample": "예: 전 실 순회 완료, 발적 소견 없음, 기저귀 4명 교체"},
+  {"id": 5, "time": "10:20", "startMin": 620, "endMin": 635, "title": "류창근 어르신 외출 준비", "sample": "예: 류창근 어르신 외출복 착의, 약챙기기, 보호자 인계"},
+  {"id": 6, "time": "10:50", "startMin": 650, "endMin": 658, "title": "앞치마 세척용 물 받기", "sample": "예: 세척용 물 채움, 세제 준비 완료"},
+  {"id": 7, "time": "이어서", "startMin": 658, "endMin": 666, "title": "양치용 물(치약 짜놓기), 물병, 앞치마 준비", "sample": "예: 어르신별 양치컵·치약 세팅, 개인 물병 채움 완료"},
+  {"id": 8, "time": "이어서", "startMin": 666, "endMin": 673, "title": "약 챙겨서 위치시키기", "sample": "예: 오전 투약 확인 및 복약 위치 배치 완료"},
+  {"id": 9, "time": "이어서", "startMin": 673, "endMin": 680, "title": "앞치마 정리", "sample": "예: 식사용 앞치마 1차 배치 완료"},
+  {"id": 10, "time": "11:20", "startMin": 680, "endMin": 690, "title": "식사 준비(침대 식탁 펴기)", "sample": "예: 침상 어르신 테이블 세팅 및 자세 조정"},
+  {"id": 11, "time": "11:30", "startMin": 690, "endMin": 720, "title": "중식 (어르신 식사 지원)", "sample": "예: 밥 80% 섭취, 반찬 잘 드심, 사레 증상 없음"},
+  {"id": 12, "time": "12:00", "startMin": 720, "endMin": 730, "title": "물병 수거(정수기 옆), 양치도구 세척", "sample": "예: 물병 수거, 양치도구 세척"},
+  {"id": 13, "time": "이어서", "startMin": 730, "endMin": 740, "title": "앞치마 수거 및 세탁", "sample": "예: 앞치마 세척(3단계)"},
+  {"id": 14, "time": "12:20", "startMin": 740, "endMin": 780, "title": "중식 (교대 식사)", "sample": "예: 1조 식사 완료, 12:40 교대 인계"},
+  {"id": 15, "time": "14:00", "startMin": 840, "endMin": 900, "title": "생활실 라운딩 및 기저귀 케어", "sample": "예: 어르신 상태 파악 및 기저귀 케어"},
+  {"id": 16, "time": "15:00", "startMin": 900, "endMin": 910, "title": "앞치마 세척용 물받기", "sample": "예: 오후 세척용 물 받기 및 세제 준비 완료"},
+  {"id": 17, "time": "15:30~16:00", "startMin": 930, "endMin": 960, "title": "휴게 시간", "sample": "예: 휴게실 휴식 완료, 16:00 업무 복귀"},
+  {"id": 18, "time": "16:00", "startMin": 960, "endMin": 970, "title": "박광규 어르신 소변량 체크", "sample": "예: 박광규 어르신 소변량 체크, 색·혼탁 특이사항 점검"},
+  {"id": 19, "time": "이어서", "startMin": 970, "endMin": 985, "title": "생활실 라운딩 및 기저귀 케어", "sample": "예: 오후 기저귀 케어 및 체위 변경 완료"},
+  {"id": 20, "time": "이어서", "startMin": 985, "endMin": 995, "title": "의류 및 앞치마 정리, 각방에 정리", "sample": "예: 건조 완료된 의류·앞치마 정리 및 각 병실 옷장 정리"},
+  {"id": 21, "time": "이어서", "startMin": 995, "endMin": 1003, "title": "양치용 물(치약 짜놓기), 물병, 앞치마 준비", "sample": "예: 석식 전 양치 물·물병·앞치마 준비"},
+  {"id": 22, "time": "이어서", "startMin": 1003, "endMin": 1010, "title": "약 챙겨서 위치시키기", "sample": "예: 석식 후 투약용 약봉지 확인 및 배치"},
+  {"id": 23, "time": "16:50", "startMin": 1010, "endMin": 1030, "title": "석식", "sample": "예: 석식 식사 지원, 식사 상태 파악"},
+  {"id": 24, "time": "17:10", "startMin": 1030, "endMin": 1040, "title": "양치도구 세척", "sample": "예: 저녁 양치도구 세척 및 제위치"},
+  {"id": 25, "time": "이어서", "startMin": 1040, "endMin": 1060, "title": "앞치마 수거 및 세탁", "sample": "예: 석식 후 앞치마 수거 및 세탁 정리"},
+  {"id": 26, "time": "17:30", "startMin": 1050, "endMin": 1065, "title": "생활실 라운딩 및 기저귀 케어", "sample": "예: 생활실 순회 및 기저귀 케어, 특이사항 점검"},
+  {"id": 27, "time": "이어서", "startMin": 1060, "endMin": 1070, "title": "청소 및 쓰레기 정리", "sample": "예: 생활관 바닥 정리 및 일반·폐기물 쓰레기 배출"},
+  {"id": 28, "time": "17:50", "startMin": 1070, "endMin": 1090, "title": "인수인계 회의", "sample": "예: 일일 케어 기록 공유 및 야간 근무자 인계 완료"}
+];
     const STORAGE_KEY = "caregiver_pwa_state_v1";
     const HISTORY_KEY = "caregiver_pwa_history_v1";
 
