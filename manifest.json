@@ -1,7 +1,7 @@
 {
-  "name": "생활관 하루 일과표",
-  "short_name": "생활관 일과",
-  "description": "생활관 요양보호사 하루 근무 일과 체크리스트 앱",
+  "name": "요양원 일과",
+  "short_name": "요양원 일과",
+  "description": "요양보호사 하루 근무 일과 체크리스트 앱",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f766e",
